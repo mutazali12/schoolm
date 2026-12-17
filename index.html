@@ -16,8 +16,7 @@
       margin: 0;
       overflow-x: hidden;
       background: linear-gradient(135deg, #1e3a8a, #4c1d95);
-      /* Font will be set by JS/CSS based on language */
-      direction: rtl; /* Initial direction is RTL */
+      direction: rtl;
       color: #f1f5f9;
       position: relative;
     }
@@ -49,6 +48,7 @@
     .card {
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-radius: 1rem;
       padding: 2rem;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
@@ -86,62 +86,111 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
     }
     .payment-content {
-      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(147, 51, 234, 0.9));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 2rem;
       border-radius: 1rem;
       max-width: 90%;
       text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     header.main-header {
       position: fixed;
       top: 0;
       width: 100%;
       z-index: 50;
-      background: linear-gradient(to right, #1e3a8a, #4c1d95, #1e3a8a);
+      background: linear-gradient(to right, rgba(30, 58, 138, 0.85), rgba(76, 29, 149, 0.85), rgba(30, 58, 138, 0.85));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
       padding: 1.5rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
+    /* خلفية شفافة ضبابية للقائمة الجانبية */
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .nav-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* القائمة الجانبية بتأثير زجاجي شفاف ضبابي */
     .mobile-nav {
       position: fixed;
       top: 0;
-      /* Adjusted for LTR/RTL */
-      width: 250px;
+      width: 270px;
+      max-width: 82vw;
       height: 100%;
-      background: #1f2937;
+      background: rgba(17, 24, 39, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.16);
       z-index: 100;
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), right 0.32s ease, left 0.32s ease;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
       padding: 2rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
     }
-    /* Mobile Nav positioning for Arabic (RTL) */
+    .mobile-nav a {
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+    .mobile-nav a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateX(-4px);
+    }
+    body[data-lang="en"] .mobile-nav a:hover {
+      transform: translateX(4px);
+    }
+
+    /* موضع القائمة للعربية (RTL) */
     body[data-lang="ar"] .mobile-nav {
       right: -100%;
+      left: auto;
     }
     body[data-lang="ar"] .mobile-nav.open {
       right: 0;
     }
-    /* Mobile Nav positioning for English (LTR) */
+
+    /* موضع القائمة للإنجليزية (LTR) */
     body[data-lang="en"] .mobile-nav {
       left: -100%;
+      right: auto;
     }
     body[data-lang="en"] .mobile-nav.open {
       left: 0;
     }
+
     footer {
       background: rgba(255, 255, 255, 0.1);
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 2rem;
       text-align: center;
       display: flex;
@@ -149,7 +198,6 @@
       align-items: center;
       gap: 1rem;
     }
-    /* Language Button Style */
     #lang-toggle {
       background-color: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.5);
@@ -159,7 +207,7 @@
       cursor: pointer;
       transition: background-color 0.3s ease;
       color: #f1f5f9;
-      margin-left: 1rem; /* Space from hamburger menu */
+      margin-left: 1rem;
     }
     #lang-toggle:hover {
       background-color: rgba(255, 255, 255, 0.3);
@@ -182,6 +230,7 @@
 </head>
 <body data-lang="ar">
   <canvas id="canvas3d"></canvas>
+
   <header class="main-header">
     <a href="#" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500" data-key="header-name">
       معتز علي
@@ -190,22 +239,27 @@
       <button id="lang-toggle" class="text-white text-lg">
         English
       </button>
-      <button id="nav-toggle" class="text-white text-2xl">
+      <button id="nav-toggle" type="button" aria-label="فتح القائمة" class="text-white text-2xl">
         <i class="fas fa-bars"></i>
       </button>
     </div>
   </header>
-  <div id="mobile-nav" class="mobile-nav">
-    <button id="close-nav" class="self-end text-white text-2xl">
+
+  <!-- الخلفية الشفافة الضبابية خلف القائمة الجانبية -->
+  <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="القائمة الجانبية">
+    <button id="close-nav" type="button" aria-label="إغلاق القائمة" class="self-end text-white text-2xl hover:text-red-400 transition">
       <i class="fas fa-times"></i>
     </button>
     <h3 class="text-xl font-bold text-gray-300 mb-4" data-key="nav-title">خدماتي</h3>
     <a href="#services" class="text-white hover:text-blue-400 text-lg" data-key="nav-web">موقع إلكتروني</a>
-    <a href="#" class="text-white hover:text-blue-400 text-lg" data-key="nav-hosting">إستضافة و دومين</a>
-    <a href="#" class="text-white hover:text-blue-400 text-lg" data-key="nav-web-app">تطبيق ويب</a>
+    <a href="#services" class="text-white hover:text-blue-400 text-lg" data-key="nav-hosting">إستضافة و دومين</a>
+    <a href="#services" class="text-white hover:text-blue-400 text-lg" data-key="nav-web-app">تطبيق ويب</a>
     <a href="#download" class="text-white hover:text-blue-400 text-lg" data-key="nav-mobile-app">تطبيق هاتف</a>
-    <a href="#" class="text-white hover:text-blue-400 text-lg" data-key="nav-desktop-app">برنامج حاسوب</a>
-  </div>
+    <a href="#services" class="text-white hover:text-blue-400 text-lg" data-key="nav-desktop-app">برنامج حاسوب</a>
+  </nav>
+
   <main class="pt-24">
     <section class="section" id="hero">
       <div class="card text-center max-w-2xl">
@@ -237,7 +291,7 @@
         </div>
       </div>
     </section>
-    
+
     <section class="section bg-gradient-to-b from-transparent to-blue-900/20" id="services">
       <div class="card max-w-3xl">
         <h2 class="text-3xl font-bold mb-6 text-center" data-key="services-title">خدماتي</h2>
@@ -261,7 +315,7 @@
         </p>
       </div>
     </section>
-    
+
     <section class="section" id="why-me">
       <div class="card max-w-3xl">
         <h2 class="text-3xl font-bold mb-6 text-center" data-key="why-me-title">لماذا أنا؟</h2>
@@ -292,17 +346,17 @@
         </div>
       </div>
     </section>
-    
+
     <section class="section" id="payment">
       <div class="card max-w-md text-center">
         <h2 class="text-3xl font-bold mb-6" data-key="payment-title">وسائل الدفع</h2>
-        <button id="paymentBtn" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white font-semibold hover:shadow-lg transition" data-key="payment-button">
+        <button id="paymentBtn" type="button" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white font-semibold hover:shadow-lg transition" data-key="payment-button">
           عرض وسائل الدفع
         </button>
       </div>
     </section>
   </main>
-  
+
   <div class="payment-curtain" id="paymentCurtain">
     <div class="payment-content">
       <h2 class="text-2xl font-bold mb-4" data-key="payment-curtain-title">وسائل الدفع المتاحة</h2>
@@ -314,10 +368,10 @@
         <li data-key="payment-item-4">PayPal:</li>
       </ul>
       <div id="paypal-container-HRPRPNKPNRMZN" class="mt-4"></div>
-      <button id="closeCurtain" class="mt-6 px-6 py-2 bg-red-500 rounded-full text-white font-semibold" data-key="payment-curtain-close">إغلاق</button>
+      <button id="closeCurtain" type="button" class="mt-6 px-6 py-2 bg-red-500 rounded-full text-white font-semibold" data-key="payment-curtain-close">إغلاق</button>
     </div>
   </div>
-  
+
   <footer>
     <p data-key="footer-social-media">تابعني على منصات التواصل الاجتماعي</p>
     <div class="flex gap-4 text-2xl">
@@ -331,36 +385,10 @@
         <i class="fab fa-linkedin"></i>
       </a>
     </div>
-    <p class="text-sm" data-key="footer-copyright">جميع الحقوق محفوظة &copy; 2025</p>
+    <p class="text-sm" data-key="footer-copyright">جميع الحقوق محفوظة © 2025</p>
   </footer>
-  
-  <script type="text/javascript">
-    var gk_isXlsx = false;
-    var gk_xlsxFileLookup = {};
-    var gk_fileData = {};
-    function loadFileData(filename) {
-      if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
-        try {
-          var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
-          var firstSheetName = workbook.SheetNames[0];
-          var worksheet = workbook.Sheets[firstSheetName];
-          var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
-          var filteredData = jsonData.filter(row =>
-            row.some(cell => cell !== '' && cell !== null && cell !== undefined)
-          );
-          var csv = XLSX.utils.aoa_to_sheet(filteredData);
-          csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
-          return csv;
-        } catch (e) {
-          console.error(e);
-          return "";
-        }
-      }
-      return gk_fileData[filename] || "";
-    }
-  </script>
+
   <script>
-    // 🌍 محتوى اللغات
     const translations = {
       'ar': {
         'title': 'معتز علي - مطور برمجيات فري لانسر',
@@ -405,7 +433,7 @@
         'payment-item-3': 'حساب بنك فيصل:',
         'payment-item-4': 'PayPal:',
         'footer-social-media': 'تابعني على منصات التواصل الاجتماعي',
-        'footer-copyright': 'جميع الحقوق محفوظة &copy; 2025',
+        'footer-copyright': 'جميع الحقوق محفوظة © 2025',
         'lang-button': 'English'
       },
       'en': {
@@ -451,7 +479,7 @@
         'payment-item-3': 'Faisal Bank Account:',
         'payment-item-4': 'PayPal:',
         'footer-social-media': 'Follow me on social media',
-        'footer-copyright': 'All Rights Reserved &copy; 2025',
+        'footer-copyright': 'All Rights Reserved © 2025',
         'lang-button': 'العربية'
       }
     };
@@ -460,31 +488,24 @@
     const htmlEl = document.documentElement;
     const bodyEl = document.body;
     const mobileNav = document.getElementById('mobile-nav');
+    const navBackdrop = document.getElementById('nav-backdrop');
+    const navToggle = document.getElementById('nav-toggle');
+    const closeNav = document.getElementById('close-nav');
 
-    // 🔄 دالة التبديل بين اللغات
     function setLanguage(lang) {
-      const currentLang = bodyEl.getAttribute('data-lang');
-      if (currentLang === lang) return;
-
-      // 1. تحديث سمات HTML و Body
       htmlEl.lang = lang;
       bodyEl.setAttribute('data-lang', lang);
-      
-      // 2. تحديث اتجاه النص
       bodyEl.style.direction = (lang === 'ar' ? 'rtl' : 'ltr');
-      
-      // 3. تحديث جميع النصوص بناءً على سمة data-key
+
       document.querySelectorAll('[data-key]').forEach(el => {
         const key = el.getAttribute('data-key');
-        if (translations[lang][key]) {
+        if (translations[lang] && translations[lang][key]) {
           el.textContent = translations[lang][key];
         }
       });
-      
-      // 4. تحديث زر تبديل اللغة
+
       langToggle.textContent = translations[lang]['lang-button'];
-      
-      // 5. تعديل فئة محاذاة القوائم (ULs) للدفع والـ Why Me
+
       document.querySelectorAll('ul.list-disc').forEach(ul => {
         if (lang === 'ar') {
           ul.classList.remove('pl-6', 'text-left');
@@ -494,110 +515,158 @@
           ul.classList.add('pl-6', 'text-left');
         }
       });
-      
-      // 6. تعديل موضع قائمة الموبايل إذا كانت مفتوحة
-      if (mobileNav.classList.contains('open')) {
-          mobileNav.classList.remove('open');
-          // لإعادة فتحها بعد تغيير الاتجاه بشكل صحيح، نستخدم setTimeout
-          setTimeout(() => { mobileNav.classList.add('open'); }, 50);
-      }
-      
-      // 7. حفظ اللغة المفضلة
+
       localStorage.setItem('preferredLang', lang);
     }
 
-    // 💾 تحميل اللغة المحفوظة أو الافتراضية عند التحميل
     const storedLang = localStorage.getItem('preferredLang');
-    const initialLang = storedLang || 'ar'; // الافتراضي هو العربية
+    const initialLang = storedLang || 'ar';
     setLanguage(initialLang);
 
-    // 👆 معالج حدث زر التبديل
     langToggle.addEventListener('click', () => {
       const currentLang = bodyEl.getAttribute('data-lang');
       const newLang = currentLang === 'ar' ? 'en' : 'ar';
       setLanguage(newLang);
     });
 
-    // Initialize PayPal Button
-    paypal.HostedButtons({
-      hostedButtonId: "HRPRPNKPNRMZN",
-    }).render("#paypal-container-HRPRPNKPNRMZN");
-  
-    // 3D Background Animation
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas3d'), alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    
-    const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
-    const material = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true });
-    const torusKnot = new THREE.Mesh(geometry, material);
-    scene.add(torusKnot);
-    
-    camera.position.z = 30;
-    
-    function animate3D() {
-      requestAnimationFrame(animate3D);
-      torusKnot.rotation.x += 0.01;
-      torusKnot.rotation.y += 0.01;
-      renderer.render(scene, camera);
+    // منطق فتح وإغلاق القائمة الجانبية مع الخلفية الشفافة الضبابية
+    function openMobileNav() {
+      if (!mobileNav || !navBackdrop) return;
+      mobileNav.classList.add('open');
+      navBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
-    animate3D();
-    
-    // Window Resize Handler
-    window.addEventListener('resize', () => {
+
+    function closeMobileNav() {
+      if (!mobileNav || !navBackdrop) return;
+      mobileNav.classList.remove('open');
+      navBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (navToggle) {
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMobileNav();
+      });
+    }
+
+    if (closeNav) {
+      closeNav.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileNav();
+      });
+    }
+
+    if (navBackdrop) {
+      navBackdrop.addEventListener('click', () => {
+        closeMobileNav();
+      });
+    }
+
+    if (mobileNav) {
+      mobileNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          closeMobileNav();
+        });
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileNav();
+      }
+    });
+
+    // تهيئة PayPal بشكل آمن حتى لا يوقف أي خطأ بقية السكربتات
+    try {
+      if (window.paypal && typeof paypal.HostedButtons === 'function') {
+        paypal.HostedButtons({
+          hostedButtonId: "HRPRPNKPNRMZN",
+        }).render("#paypal-container-HRPRPNKPNRMZN");
+      }
+    } catch (err) {
+      console.warn('PayPal SDK skipped:', err);
+    }
+
+    // 3D Background Animation
+    try {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas3d'), alpha: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-    });
-    
+
+      const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+      const material = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true });
+      const torusKnot = new THREE.Mesh(geometry, material);
+      scene.add(torusKnot);
+
+      camera.position.z = 30;
+
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        torusKnot.rotation.x += 0.01;
+        torusKnot.rotation.y += 0.01;
+        renderer.render(scene, camera);
+      }
+      animate3D();
+
+      window.addEventListener('resize', () => {
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+    } catch (err) {
+      console.warn('3D canvas skipped:', err);
+    }
+
     // GSAP Animations
-    gsap.from(".card", {
-      opacity: 0,
-      y: 50,
-      stagger: 0.3,
-      duration: 1,
-      ease: "power3.out",
-    });
-    
+    if (window.gsap) {
+      gsap.from(".card", {
+        opacity: 0,
+        y: 50,
+        stagger: 0.3,
+        duration: 1,
+        ease: "power3.out",
+      });
+    }
+
     // Payment Curtain Logic
     const paymentBtn = document.getElementById('paymentBtn');
     const paymentCurtain = document.getElementById('paymentCurtain');
     const closeCurtain = document.getElementById('closeCurtain');
-    
-    paymentBtn.addEventListener('click', () => {
-      paymentCurtain.style.display = 'flex';
-      gsap.from(".payment-content", {
-        y: -100,
-        opacity: 0,
-        duration: 0.8,
-        ease: "bounce.out",
+
+    if (paymentBtn && paymentCurtain) {
+      paymentBtn.addEventListener('click', () => {
+        paymentCurtain.style.display = 'flex';
+        if (window.gsap) {
+          gsap.from(".payment-content", {
+            y: -100,
+            opacity: 0,
+            duration: 0.8,
+            ease: "bounce.out",
+          });
+        }
       });
-    });
-    
-    closeCurtain.addEventListener('click', () => {
-      gsap.to(".payment-content", {
-        y: -100,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power2.in",
-        onComplete: () => {
+    }
+
+    if (closeCurtain && paymentCurtain) {
+      closeCurtain.addEventListener('click', () => {
+        if (window.gsap) {
+          gsap.to(".payment-content", {
+            y: -100,
+            opacity: 0,
+            duration: 0.5,
+            ease: "power2.in",
+            onComplete: () => {
+              paymentCurtain.style.display = 'none';
+            },
+          });
+        } else {
           paymentCurtain.style.display = 'none';
-        },
+        }
       });
-    });
-    
-    // Side Navigation Logic
-    const navToggle = document.getElementById('nav-toggle');
-    
-    navToggle.addEventListener('click', () => {
-      mobileNav.classList.add('open');
-    });
-    
-    closeNav.addEventListener('click', () => {
-      mobileNav.classList.remove('open');
-    });
-    
+    }
   </script>
 </body>
 </html>
